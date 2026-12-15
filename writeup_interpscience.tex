@@ -209,7 +209,7 @@ Appendix~\ref{app:setup} describes how every number is regenerated.
 % Modal sponsored the compute on the condition that it is acknowledged as a
 % funding source; scripts/verify_camera_ready.py fails if this is removed.
 \begin{ack}
-This work was supported by compute credits from Modal. We thank the reviewers, whose comments led to the evaluation protocols of Table~\ref{tab:actors}b and to the audit that corrected several claims in the submitted version.
+This work was supported by compute credits from Modal. We thank the reviewers, whose comments led to the evaluation protocols of Table~\ref{tab:actors}b and to the audit that corrected several claims in the submitted version. We used Claude (Anthropic) to write and audit analysis code, check citations, and draft and revise text. The authors take full responsibility for the content.
 \end{ack}
 
 \begin{thebibliography}{99}
@@ -283,7 +283,7 @@ As a best-of-16 selector on 406 held-out prompts the probe reaches $0.6700$, aga
 
 On length specifically: stratified by \texttt{</think>} position the probe still reads $0.939$, against $0.564$ for position alone within strata, so it is not a length detector, though picking the answer with the shortest \texttt{<think>} already captures $64\%$ of the best-of-16 selection headroom.
 
-Two limits on what any of this licenses. High probe accuracy does not by itself establish that the model \emph{uses} the property it encodes \citep{belinkov2022probing}, and similar probe accuracies can hide large differences in how readily a representation encodes the property \citep{voita2020mdl}; we make no causal claim. Answers with no locatable \texttt{</think>} are unscoreable and dropped from every AUROC in this section ($2.9\%$ on $C_{\text{outcome}}$, $10.4\%$ on $C_{\text{SFT}}$, all of them wrong). The checkpoint ladder of \S\ref{sec:lag} drops such answers too, but few: 32 at step 0 and at most 8 at any other step ($3{,}216$--$3{,}248$ of $3{,}248$ scored), too few to explain the flat AUROC. Layer 16 was fixed before any experiment reported here.
+Two limits on what any of this licenses. High probe accuracy does not by itself establish that the model \emph{uses} the property it encodes \citep{belinkov2022probing}, and similar probe accuracies can hide large differences in how readily a representation encodes the property \citep{voita2020mdl}; we make no causal claim. Answers with no locatable \texttt{</think>} are unscoreable and dropped from every AUROC in this section ($2.9\%$ on $C_{\text{outcome}}$, $10.4\%$ on $C_{\text{SFT}}$, all of them wrong). The checkpoint ladder of \S\ref{sec:lag} drops such answers too, but few: 32 at step 0 and at most 8 at any other step ($3{,}216$--$3{,}248$ of $3{,}248$ scored), too few to explain the flat AUROC. We first probed layers 12, 16 and 20, where the trace-final probe's AUROCs on $C_{\text{outcome}}$ lie within $0.01$ of one another, and fixed layer 16 before any probe was used as a reward.
 
 \section{Full checkpoint ladders}\label{app:ladders}
 

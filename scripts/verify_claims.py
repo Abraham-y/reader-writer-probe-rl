@@ -201,7 +201,13 @@ def main() -> None:
     yml16 = "layer: 16" in open(os.path.join(_ROOT, "followup/configs/fragility/phase0_harvest_runA.yaml")).read()
     phrase("verifier rewards {0, 0.1, 1.0}", cs_def["format_score"].default == 0.1 and cs_def["score"].default == 1.0, r"The verifier returns \\\{0, 0\.1, 1\.0\\\}", text)
     phrase("layer 16 (Appendix C)", sbd["layer"] == 16 and yml16, r"logistic regression at layer 16\.", text)
-    phrase("layer 16 (Appendix D)", sbd["layer"] == 16 and yml16, r"Layer 16 was fixed before any experiment reported here", text)
+    # relabel_full_grid.py's committed table: ckpt, kind, layer, orig, first-block AUROC
+    grid = re.findall(r"^C_outcome\s+pre_answer\s+L(\d+)\s+\S+\s+(\S+)",
+                      open(os.path.join(_ROOT, "extension/outputs/n500/text/29_relabel_full_grid.txt")).read(), re.M)
+    layer_auc = {int(l): float(v) for l, v in grid}
+    phrase("layers probed before layer 16 was fixed (Appendix D)",
+           sorted(layer_auc) == [12, 16, 20] and max(layer_auc.values()) - min(layer_auc.values()) < 0.01 and sbd["layer"] == 16 and yml16,
+           r"We first probed layers 12, 16 and 20, where the trace-final probe's AUROCs on C_\{\\text\{outcome\}\} lie within 0\.01 of one another, and fixed layer 16 before", text)
     phrase("5-fold GroupKFold", "GroupKFold(5)" in sb_src and "GroupKFold(5)" in fit_src, r"scored by 5-fold", text)
     phrase("checkpoints start at step 0", os.path.isdir(os.path.join(_ROOT, "followup/acts/phase0_harvest_runA/0")), r"distribution at step 0\.", text)
 

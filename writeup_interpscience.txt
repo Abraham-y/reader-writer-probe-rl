@@ -135,5 +135,5 @@ Appendix~\ref{app:setup} describes how every number is regenerated.
 % Modal sponsored the compute on the condition that it is acknowledged as a
 % funding source; scripts/verify_camera_ready.py fails if this is removed.
 \begin{ack}
-This work was supported by compute credits from Modal. We thank the reviewers, whose comments led to the evaluation protocols of Table~\ref{tab:actors}b and to the audit that corrected several claims in the submitted version.
+This work was supported by compute credits from Modal. We thank the reviewers, whose comments led to the evaluation protocols of Table~\ref{tab:actors}b and to the audit that corrected several claims in the submitted version. We used Claude (Anthropic) to write and audit analysis code, check citations, and draft and revise text. The authors take full responsibility for the content.
 \end{ack}
